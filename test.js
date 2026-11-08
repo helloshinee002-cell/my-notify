@@ -7,6 +7,15 @@ assert.strictEqual(malQuery("Swallowed Star มหาศึกล้างพิ
 assert.strictEqual(malQuery("I'm Dating a Dark Summoner (Uncensored) หวานใจของผม"), "I'm Dating a Dark Summoner");
 assert.strictEqual(malQuery("Cyberpunk: Edgerunners 2 อาชญากรแดนเถื่อน"), "Cyberpunk: Edgerunners 2");
 assert.strictEqual(malQuery("ดาบพิฆาตอสูร"), "");
+
+// 037 download: TS behind a fake PNG header
+const { tsStart } = require("./ts.js");
+const seg = new Uint8Array(67 + 188 * 3);
+seg.set([0x89, 0x50, 0x4e, 0x47]);
+for (let i = 0; i < 3; i++) seg[67 + 188 * i] = 0x47;
+seg[100] = 0x47; // a lone 0x47 inside the header is not the start
+assert.strictEqual(tsStart(seg), 67);
+assert.strictEqual(tsStart(new Uint8Array(1000)), -1);
 if (process.argv[3]) {
   const res = JSON.parse(fs.readFileSync(process.argv[3], "utf8")).data;
   assert.strictEqual(pickMal("Swallowed Star", res).malId, 44218);

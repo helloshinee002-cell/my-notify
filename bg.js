@@ -197,7 +197,15 @@ chrome.alarms.onAlarm.addListener((a) => {
   checkUpdate().catch(() => {}); // offline / GitHub down: try again next alarm
 });
 
-chrome.runtime.onMessage.addListener((msg, _s, reply) => {
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  // 037 player's ⬇ button: hand the segment list to download.html (it can be ~300 KB, too big for a URL)
+  if (msg?.download) {
+    const job = "dl:" + Date.now();
+    const title = (sender.tab?.title || "video").replace(/\s*-\s*037HDDMovie\s*$/i, "");
+    chrome.storage.session.set({ [job]: { title, segments: msg.download.segments } })
+      .then(() => chrome.tabs.create({ url: "download.html?job=" + encodeURIComponent(job) }))
+      .then(() => reply({ ok: true }), (e) => reply({ ok: false, err: String(e) }));
+  }
   if (msg?.mal) malLookup(msg.mal.id, msg.mal.q).then(reply);
   if (msg?.bili) biliLookup(msg.bili.id, msg.bili.name).then(reply);
   // the popup's "เช็กตอนนี้": new episodes and, ignoring the once-a-day limit, a new version

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gojo Notify",
-  "version": "2.1.8",
+  "version": "2.1.9",
   "description": "แจ้งเตือนตอนใหม่ของอนิเมะที่ติดตามบน animegojos.com, คะแนน MyAnimeList, ลิงก์ลิขสิทธิ์ Bilibili และปิดโฆษณาบน animegojo, fairyanime, hubserieshds, 037-hdd และ 24-hdc",
   "permissions": [
     "alarms",
@@ -24,7 +24,8 @@
     "https://playlist.streamhls1688.com/*",
     "https://api.github.com/*",
     "https://www.24-hdc.com/*",
-    "https://main.24playerhd.com/*"
+    "https://main.24playerhd.com/*",
+    "https://*.tiktokcdn.com/*"
   ],
   "background": {
     "service_worker": "bg.js"
@@ -128,7 +129,8 @@
       ],
       "all_frames": true,
       "js": [
-        "streamhls-seek.js"
+        "streamhls-seek.js",
+        "download.js"
       ]
     },
     {

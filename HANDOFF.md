@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.9**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.10**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -88,7 +88,7 @@ Paths like `gojo-notify/…` below mean this repo's root. Mentions of the
 
 **2026-10-24: `disable-ads-by-web/` was merged into `gojo-notify/`** (v2.0), and the old folder
 was deleted. Every file below (`rules.json`, `hide.css`, `fairyanime*`, `abysscdn.css`,
-`hubseries.css`, `nanoplayer-noads.js`, `037hdd.css`, `player-bar.js`, `theater.css`, `streamhls-*`, `24hdc.css`, `24playerhd.css`) now lives in `gojo-notify/`.
+`hubseries.css`, `nanoplayer-noads.js`, `037hdd.css`, `player-bar.js`, `theater.css`, `streamhls-*`, `download*`, `ts.js`, `mux.min.js`, `24hdc.css`, `24playerhd.css`) now lives in `gojo-notify/`.
 The DNR rules and content-script entries are unchanged. The only difference is that `hide.css`
 joined gojo's single content-script entry (`parse.js` must load once per page). It's still a
 per-site ad/tracker blocker: `declarativeNetRequest` + per-site CSS, with JS only where noted.
@@ -250,6 +250,20 @@ Mapped by two read-only swarm workers, 2026-10-17.
   - **Gotcha:** a switch only shows after the already-buffered video plays out (about 2 minutes seen on 24-hdc), and `getCurrentQuality()` keeps reporting the old
     level until then. So the script remembers `chosen` and shows "1080p → 360p" until `videoHeight` matches. Seeking past the buffer lands it at once.
   - In tests, target `.jwplayer > [role=menu]`: jwplayer has its own hidden `[role=menu]` lists.
+- **Download as .mp4** (v2.1.9; `download.js` isolated, in the streamhls seek entry; `download.html` + `download-page.js` + `ts.js` + vendored
+  `mux.min.js` = **mux.js 7.1.0**, Apache-2.0, from npm, no eval). The "⬇" control-bar button reads the latest `/sources/…/master.m3u8?hls_token=` from
+  `performance` resource entries (the isolated world can't reach `jwplayer`; so the movie must have started), takes the highest-BANDWIDTH variant,
+  refuses `#EXT-X-KEY`, and sends the segment URLs to `bg.js`, which stores them in `chrome.storage.session` (`dl:<ts>`, title = tab title minus
+  " - 037HDDMovie") and opens `download.html?job=…`. That page: `showSaveFilePicker` → fetch 4 ahead, 3 tries each → strip the header → one
+  `muxjs.mp4.Transmuxer({remux:true})`, push+flush per segment, `initSegment` written once → **fragmented MP4 streamed to disk** (no 2 GB in memory).
+  On a failure the partial file is kept and plays up to that point. Phone build drops `download.js` and the tiktokcdn host (`mobile/pack.ps1`).
+  - **Segment format (Nov 2026):** absolute signed `p16/p19-ad-site-sign-sg.tiktokcdn.com/…~tplv…image` URLs (no cookie/referer needed, CORS open,
+    ~10 s each, 1672 for a 2 h movie). Each is **MPEG-TS behind a fake 67-byte 1×1 PNG header**; `ts.js` `tsStart()` finds the first 0x47 that repeats at
+    +188/+376. That header is why yt-dlp/ffmpeg can't take the m3u8 directly. Oracle: 3 real segments → mux.js → ffprobe h264 1280x720 + aac, 32.4 s, ffmpeg decodes clean.
+  - The session has `downloads: {enabled:false}`: the site's own server-side download feature, off. Left alone.
+- **"Press play and nothing happens" on old movies (checked Nov 2026):** the server builds the media playlist (`…/tiktok/<n>/index.m3u8`) on the first
+  request: about 2 min (first try timed out at 60 s, hls.js retried), then 0.3 s for everyone. Site-side; nothing to fix in the extension.
+  Ads are now HLS `/ad-playlists/<uuid>/master.m3u8` in the same `ad_gate.ads`, and `min_gate_seconds` is 0 server-side; `streamhls-noads.js` still works.
 - `streamhls1688` has a number in its name, so expect a domain hop. Read the base64
   `target=` on the post page's `iframe#player` to find the new host.
 
@@ -288,7 +302,7 @@ so **expect another domain hop**: add the new host to `host_permissions`, the `m
   loaded. Don't try to get past that check (spoofed headers were refused by the harness). The user checks it in Edge.
   Same host, so the same CSS and seek script apply if it has the same markup.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.8)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.9)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

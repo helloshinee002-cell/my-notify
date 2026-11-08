@@ -32,13 +32,15 @@ if ($Full) {
   Get-ChildItem $src -Force | Where-Object { $skip -notcontains $_.Name } | Copy-Item -Destination $stage -Recurse
 } else {
   # Ad-blocking-only manifest, derived from the real one so the two never drift.
-  $gojoHosts = @('https://api.tenrai.org/*', 'https://api.bilibili.tv/*', 'https://app.biliintl.com/*', 'https://api.github.com/*')
+  $gojoHosts = @('https://api.tenrai.org/*', 'https://api.bilibili.tv/*', 'https://app.biliintl.com/*', 'https://api.github.com/*', 'https://*.tiktokcdn.com/*')
   $scripts = @()
   foreach ($cs in $manifest.content_scripts) {
     if ($cs.js -contains 'parse.js') {
       # the gojo entry: keep only the ad CSS
       $scripts += [pscustomobject]@{ matches = $cs.matches; css = @('hide.css') }
     } else {
+      # the 037 download button needs bg.js + download.html, which the phone build doesn't have
+      if ($cs.js -contains 'download.js') { $cs.js = @($cs.js | Where-Object { $_ -ne 'download.js' }) }
       $scripts += $cs
     }
   }
