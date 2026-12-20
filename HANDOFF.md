@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.21**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.22**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -223,6 +223,14 @@ video player iframe, not an ad. Hiding it blanks the player.
   which is encrypted, see the hydrax note). The button shows once the episode has started. The phone build drops `download.js`, and `pack.ps1` now
   skips an entry left with no js or css.
 
+- **"⬇ ดาวน์โหลด .mp4" under the player (v2.1.21, `fairyanime-dl.js` + `bg.js` `fairySegments()`):** the 2.1.20 button never showed, because the
+  user's player was the abyss one (video.js, "Settings / Autoplay off because of ads"). The browser now gets `anime.tonytonychopper.net/v2/<id>` as a bare
+  `blockout` page with only the marimo iframe (→ abysscdn, encrypted chunks on storage.googleapis.com; not downloaded, same as hydrax). Curl got that too
+  by 2026-12-20 night. But `/file2/<id>/` still serves the plain HLS. So the watch page gets a button under `#video_player`. It sends the iframe's
+  `playback/<x>/<vid>` id to `bg.js`, which reads `playback/v/<vid>/` for the `v2/<id>`, then file2 master → best variant → segment list, then the
+  usual `download.html` job. Checked against the live site: `fairySegments("JEc5t2gs")` returned 1513 segments on `fa-new12-a.top`. The phone build
+  drops `fairyanime-dl.js` too. If file2 ever 404s or gets a key, the button says so.
+
 **Gotcha:** the player and an ad script share the host `streaming.tonytonychopper.com`.
 Block by path (`/ads/`), never the whole host, or the video dies.
 
@@ -381,7 +389,7 @@ in `.container_ads` (header strip), `#ads_04`/`#ads_05` `.floating_content` (fix
   with no pre-roll and no pop-up in the test browser. Backup: OK.ru. Nothing to do there.
 - Checked with the CSS applied on a watch page: 0 visible ad links, player visible.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.20)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.21)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

@@ -197,14 +197,39 @@ chrome.alarms.onAlarm.addListener((a) => {
   checkUpdate().catch(() => {}); // offline / GitHub down: try again next alarm
 });
 
+// fairyanime's ⬇ under the player (fairyanime-dl.js). The site now plays most episodes in the abyss player
+// (encrypted; not downloaded), but the same episode is also served as plain HLS at anime.tonytonychopper.net/file2/<id>/,
+// the source of its older jwplayer page. playback/v/<vid>/ names that <id> in its iframe.
+async function fairySegments(vid) {
+  const text = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status + " " + u); return r.text(); };
+  const v = await text("https://streaming.tonytonychopper.com/playback/v/" + encodeURIComponent(vid) + "/");
+  const id = /anime\.tonytonychopper\.net\/v2\/([A-Za-z0-9]+)/.exec(v)?.[1];
+  if (!id) throw new Error("ไม่พบไฟล์วิดีโอ");
+  const master = "https://anime.tonytonychopper.net/file2/" + id + "/";
+  let list = await text(master), base = master;
+  if (list.includes("#EXT-X-STREAM-INF")) {
+    const lines = list.split("\n");
+    let best = null, bw = -1;
+    lines.forEach((l, i) => { const m = /BANDWIDTH=(\d+)/.exec(l); if (m && +m[1] > bw) { bw = +m[1]; best = lines[i + 1]?.trim(); } });
+    if (!best) throw new Error("ไม่พบไฟล์วิดีโอ");
+    base = new URL(best, master).href;
+    list = await text(base);
+  }
+  if (list.includes("#EXT-X-KEY")) throw new Error("ตอนนี้เข้ารหัส ดาวน์โหลดไม่ได้");
+  const segments = list.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((l) => new URL(l, base).href);
+  if (!segments.length) throw new Error("ไม่พบไฟล์วิดีโอ");
+  return segments;
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   // 037 / fairyanime player's ⬇ button: hand the segment list to download.html (it can be ~300 KB, too big for a URL)
-  if (msg?.download) {
-    const job = "dl:" + Date.now();
+  if (msg?.download || msg?.fairyDl) {
     const title = (sender.tab?.title || "video").replace(/\s*-\s*(037HDDMovie|FairyAnime\b.*)\s*$/i, "");
-    chrome.storage.session.set({ [job]: { title, segments: msg.download.segments } })
+    const job = "dl:" + Date.now();
+    (msg.download ? Promise.resolve(msg.download.segments) : fairySegments(msg.fairyDl))
+      .then((segments) => chrome.storage.session.set({ [job]: { title, segments } }))
       .then(() => chrome.tabs.create({ url: "download.html?job=" + encodeURIComponent(job) }))
-      .then(() => reply({ ok: true }), (e) => reply({ ok: false, err: String(e) }));
+      .then(() => reply({ ok: true }), (e) => reply({ ok: false, err: String(e.message || e) }));
   }
   if (msg?.mal) malLookup(msg.mal.id, msg.mal.q).then(reply);
   if (msg?.bili) biliLookup(msg.bili.id, msg.bili.name).then(reply);

@@ -39,8 +39,8 @@ if ($Full) {
       # the gojo entry: keep only the ad CSS
       $scripts += [pscustomobject]@{ matches = $cs.matches; css = @('hide.css') }
     } else {
-      # the 037 download button needs bg.js + download.html, which the phone build doesn't have
-      if ($cs.js -contains 'download.js') { $cs.js = @($cs.js | Where-Object { $_ -ne 'download.js' }) }
+      # the download buttons need bg.js + download.html, which the phone build doesn't have
+      if ($cs.js) { $cs.js = @($cs.js | Where-Object { @('download.js', 'fairyanime-dl.js') -notcontains $_ }) }
       # an entry that only carried download.js is now empty: Edge refuses an entry with no js or css
       if (-not $cs.js -and -not $cs.css) { continue }
       $scripts += $cs
