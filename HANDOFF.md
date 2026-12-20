@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.17**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.18**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -191,6 +191,13 @@ video player iframe, not an ad. Hiding it blanks the player.
     (content script, `all_frames`) hides `#overlay`, so clicks reach jwplayer and that
     code never runs. Don't block its pop-up domain instead: tabs still open, empty.
 
+- **Pre-roll fallback (rule 112, v2.1.17):** the user still saw player ads on 2026-12-20 (watch/0ow1A1d4M8). `playback/f` now runs `base.js?v=<id>` →
+  `sampler()` → `exemplar.setup({ad:[…]})` with gambling mp4s on `cdend.com` and `googles.video`, then `playback/v`. `exemplar` is a `const` (no trap
+  possible), but `vendor.js` now handles an ad error with `exemplar.skipAd()` and, after the last ad, `showIframe(playback/v)`. So rule 112 blocks those
+  two hosts (media/xhr/other) from `tonytonychopper.com`: if rule 101's redirect is ever missed, each ad fails and is skipped. The `playback/v` path itself
+  played clean in the test browser. Rule 110 (marimo) now also blocks `adsco.re`, `mc.yandex.ru` and `histats.com`. Not checked: `abysscdn.com` opened on its own
+  redirects to the abyss.to homepage, so its embedded page couldn't be inspected.
+
 **Gotcha:** the player and an ad script share the host `streaming.tonytonychopper.com`.
 Block by path (`/ads/`), never the whole host, or the video dies.
 
@@ -349,7 +356,7 @@ in `.container_ads` (header strip), `#ads_04`/`#ads_05` `.floating_content` (fix
   with no pre-roll and no pop-up in the test browser. Backup: OK.ru. Nothing to do there.
 - Checked with the CSS applied on a watch page: 0 visible ad links, player visible.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.16)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.17)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

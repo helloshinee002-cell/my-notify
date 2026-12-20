@@ -345,13 +345,19 @@
         "blockadsnot.com",
         "dnhfi5nn2dt67.cloudfront.net",
         "ddrsemxv.com",
-        "qvorcqfon.com"
+        "qvorcqfon.com",
+        "adsco.re",
+        "mc.yandex.ru",
+        "histats.com"
       ],
       "initiatorDomains": [
         "marimo.me"
       ],
       "resourceTypes": [
-        "script"
+        "script",
+        "xmlhttprequest",
+        "image",
+        "ping"
       ]
     }
   },
@@ -373,6 +379,27 @@
         "xmlhttprequest",
         "image",
         "ping"
+      ]
+    }
+  },
+  {
+    "id": 112,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "cdend.com",
+        "googles.video"
+      ],
+      "initiatorDomains": [
+        "tonytonychopper.com"
+      ],
+      "resourceTypes": [
+        "media",
+        "xmlhttprequest",
+        "other"
       ]
     }
   },
