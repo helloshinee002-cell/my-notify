@@ -747,5 +747,29 @@
         "xmlhttprequest"
       ]
     }
+  },
+  {
+    "id": 601,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "googletagmanager.com",
+        "google-analytics.com",
+        "cloudflareinsights.com",
+        "histats.com"
+      ],
+      "initiatorDomains": [
+        "gg-animes.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "image",
+        "ping"
+      ]
+    }
   }
 ]

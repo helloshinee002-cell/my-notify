@@ -1,0 +1,7 @@
+/* gg-animes.com: every banner is a plain <a><img></a> to a gambling link (cutt.ly, sxsx…), in
+   the header strip, two fixed floaters (#ads_04 bottom, #ads_05 right) and .BOD boxes around
+   the player. Images share the CDN with real covers, so they're hidden, not blocked.
+   The player (#mpPlayer → gg-player.xyz) has no pre-roll. */
+.container_ads, .floating_content, .BOD {
+  display: none !important;
+}

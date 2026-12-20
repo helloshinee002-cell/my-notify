@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.16**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.17**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -92,7 +92,7 @@ was deleted. Every file below (`rules.json`, `hide.css`, `fairyanime*`, `abysscd
 The DNR rules and content-script entries are unchanged. The only difference is that `hide.css`
 joined gojo's single content-script entry (`parse.js` must load once per page). It's still a
 per-site ad/tracker blocker: `declarativeNetRequest` + per-site CSS, with JS only where noted.
-Covers `animegojoo.com`, `fairyanime.net`, `hubserieshds.com`, `037-hdd.com`, `24-hdc.com` and `igg-games.com`. After
+Covers `animegojoo.com`, `fairyanime.net`, `hubserieshds.com`, `037-hdd.com`, `24-hdc.com`, `igg-games.com` and `gg-animes.com`. After
 editing, **reload** the Gojo Notify card.
 
 **2026-12-20 domain check (v2.1.12):** three sites had hopped and their ads were back. `hubserieshds.com` → **`hubserieshda.com`**,
@@ -339,7 +339,17 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
   "ADBLOCK DETECTED" after 5 s, remove rule 504 first.**
 - **Not tested live:** DNR can't load in the test browser, so rules 501–505 need the user's Edge.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.15)
+### gg-animes.com (ids 601–699, `gganimes.css`)
+
+Added 2026-12-20 (v2.1.16). WordPress. Page ads only: every banner is `<a><img></a>` to a gambling link (`cutt.ly`, `sxsx.*`, paid-link domains),
+in `.container_ads` (header strip), `#ads_04`/`#ads_05` `.floating_content` (fixed bottom bar and right floater) and `.BOD` boxes around the player
+(checked: every `.BOD` holds only ad links). Their images live on the same CDN (`*.delivery.rocketcdn.me`, `/wp-content/uploads/`) as the covers, so
+`gganimes.css` hides those containers instead of blocking images. Rule **601** blocks GTM/GA, CF insights and histats.
+- **Player:** `/watch/<id>/` → `#mpPlayer` lazy iframe `gg-player.xyz/video/<hash>` (404 when opened directly; it needs to be embedded). It played at once
+  with no pre-roll and no pop-up in the test browser. Backup: OK.ru. Nothing to do there.
+- Checked with the CSS applied on a watch page: 0 visible ad links, player visible.
+
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.16)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 
