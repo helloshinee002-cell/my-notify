@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.11**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.12**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -309,7 +309,7 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
 - **Ad scripts:** a popunder/redirect network (`//ji.queachycorer.com/…`, `data-cfasync="false"`; one page load in the test browser jumped to a
   "Captcha Validation" push-permission scam on `start.portablica.com`), a second network on game pages (`dv5vwlgir0hsc.cloudfront.net/?lwvvd=…`),
   and GTM/GA. Those hostnames rotate, so **rule 501 blocks every third-party `script`/`sub_frame` started by igg-games.com** except
-  `fastcomments.com` (comment counts). The pages had no iframes or YouTube embeds when checked; if one is added, exclude its host in 501.
+  `fastcomments.com` (comment counts) and **`challenges.cloudflare.com`** (Cloudflare's bot check; blocking it showed "Incompatible browser extension or network configuration" and the site would not open, seen 2026-12-20, fixed in 2.1.11). The pages had no iframes or YouTube embeds when checked; if one is added, exclude its host in 501.
 - **First-party loaders** (injected by inline `load` + `setTimeout` scripts): `/maven/av.js` (1 MB: FingerprintJS, adblock detection and an
   "unlockr" content-locker widget, `web.unlockr.app`) → rule 502; `/sw.js` (obfuscated, Popup Maker `pum-overlay`; not a service worker despite
   the name) → rule 503.
@@ -320,7 +320,7 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
   "Popular Games". Checked on a saved game page with the CSS applied: 0 ad elements visible, 12 download links and 3 screenshots visible.
 - **Not tested live:** DNR can't load in the test browser, so rules 501–503 need the user's Edge.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.10)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.11)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

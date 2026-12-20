@@ -590,7 +590,8 @@
       ],
       "excludedRequestDomains": [
         "igg-games.com",
-        "fastcomments.com"
+        "fastcomments.com",
+        "challenges.cloudflare.com"
       ],
       "resourceTypes": [
         "script",
