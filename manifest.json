@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gojo Notify",
-  "version": "2.1.12",
+  "version": "2.1.13",
   "description": "แจ้งเตือนตอนใหม่ของอนิเมะที่ติดตามบน animegojos.com, คะแนน MyAnimeList, ลิงก์ลิขสิทธิ์ Bilibili และปิดโฆษณาบน animegojo, fairyanime, hubserieshds, 037-hdd, 24-hdc และ igg-games",
   "permissions": [
     "alarms",
@@ -29,7 +29,8 @@
     "https://www.24-hdr.com/*",
     "https://main.24playerhd.com/*",
     "https://*.tiktokcdn.com/*",
-    "https://igg-games.com/*"
+    "https://igg-games.com/*",
+    "https://bluemediafiles.com/*"
   ],
   "background": {
     "service_worker": "bg.js"
@@ -182,6 +183,15 @@
       ],
       "css": [
         "igg.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://bluemediafiles.com/*"
+      ],
+      "css": [
+        "bluemediafiles.css"
       ],
       "run_at": "document_start"
     }

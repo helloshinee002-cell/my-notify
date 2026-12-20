@@ -703,5 +703,49 @@
         "script"
       ]
     }
+  },
+  {
+    "id": 504,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "bluemediafiles.com"
+      ],
+      "excludedRequestDomains": [
+        "bluemediafiles.com",
+        "challenges.cloudflare.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "image",
+        "xmlhttprequest",
+        "ping"
+      ]
+    }
+  },
+  {
+    "id": 505,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/ads/",
+      "requestDomains": [
+        "bluemediafiles.com"
+      ],
+      "initiatorDomains": [
+        "bluemediafiles.com"
+      ],
+      "resourceTypes": [
+        "image",
+        "script",
+        "xmlhttprequest"
+      ]
+    }
   }
 ]

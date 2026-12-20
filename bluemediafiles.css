@@ -1,0 +1,6 @@
+/* bluemediafiles.com: igg-games' 5-second "link generator" page before the file host.
+   Rules 504-505 block its ad frames; this collapses the empty boxes they leave.
+   The page has no iframes of its own; Cloudflare's check is the one to keep. */
+iframe:not([src*="challenges.cloudflare.com"]) {
+  display: none !important;
+}

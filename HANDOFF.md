@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.13**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.14**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -312,7 +312,7 @@ so **expect another domain hop**: add the new host to `host_permissions`, the `m
   loaded. Don't try to get past that check (spoofed headers were refused by the harness). The user checks it in Edge.
   Same host, so the same CSS and seek script apply if it has the same markup.
 
-### igg-games.com (ids 501–599, `igg.css`)
+### igg-games.com (ids 501–599, `igg.css`, `bluemediafiles.css`)
 
 Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plugin. Mapped from the saved homepage and a game page.
 
@@ -328,9 +328,19 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
   matched by its guardopinion.com link).
 - **Never hide:** the download links (`bluemediafiles.com/url-generator.php`, `pcgamestorrents.com`, `mixdrop`), `.igg-image-content` screenshots,
   "Popular Games". Checked on a saved game page with the CSS applied: 0 ad elements visible, 12 download links and 3 screenshots visible.
-- **Not tested live:** DNR can't load in the test browser, so rules 501–503 need the user's Edge.
+- **Download links → `bluemediafiles.com/url-generator.php?url=…` (v2.1.13):** a 5-second countdown page, then it sets
+  `location.href` to `/get-url.php?url=<key>`, which 302s to the real host (MEGA etc.). The `<key>` is not the `url=` param: it is unscrambled
+  from a string in the page's obfuscated inline script, and if the redirect fires under 3 s after load the page shows its "ADBLOCK DETECTED" modal
+  (`#idModal`) instead. **We keep the 5 s** (the user's report on 2026-12-20 was about this page): skipping it would mean decoding that
+  key against the site's own time check. Only its ads are removed. **Rule 504** blocks every third-party script/frame/image/xhr/ping the page
+  starts (`a-ads.com` plus rotating hosts such as `eartismadeofl.org`, `ukankingwithea.com`, `onsukultinpoint.org`), except Cloudflare's
+  `challenges.cloudflare.com`. **Rule 505** blocks its first-party `/ads/` banners (`createBanner('/ads/gamingadult/…')`). `bluemediafiles.css` hides
+  every iframe but Cloudflare's (the page has none of its own). `img/FNF.jpg` is the page's header, not an ad.
+  A ~1 MB inline script on that page also carries ad-blocker filter lists (adblock detection). **If the page ever stops redirecting or shows
+  "ADBLOCK DETECTED" after 5 s, remove rule 504 first.**
+- **Not tested live:** DNR can't load in the test browser, so rules 501–505 need the user's Edge.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.12)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.13)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 
