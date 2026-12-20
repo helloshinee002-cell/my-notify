@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.22**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.23**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -229,7 +229,7 @@ video player iframe, not an ad. Hiding it blanks the player.
   by 2026-12-20 night. But `/file2/<id>/` still serves the plain HLS. So the watch page gets a button under `#video_player`. It sends the iframe's
   `playback/<x>/<vid>` id to `bg.js`, which reads `playback/v/<vid>/` for the `v2/<id>`, then file2 master → best variant → segment list, then the
   usual `download.html` job. Checked against the live site: `fairySegments("JEc5t2gs")` returned 1513 segments on `fa-new12-a.top`. The phone build
-  drops `fairyanime-dl.js` too. If file2 ever 404s or gets a key, the button says so.
+  drops `fairyanime-dl.js` too. Some episodes have **no** file2 copy (404; e.g. watch/OF6BNmIEpw → `Rivy1BFT` → v2 `kXdRF6S8`, user report 2026-12-20), and playback/x,y,z,e all point to marimo → abyss. Those are not downloadable, and since v2.1.22 the button says "ตอนนี้มีแต่ตัวเล่นที่เข้ารหัส ดาวน์โหลดไม่ได้". A key in the playlist is refused too.
 
 **Gotcha:** the player and an ad script share the host `streaming.tonytonychopper.com`.
 Block by path (`/ads/`), never the whole host, or the video dies.
@@ -389,7 +389,7 @@ in `.container_ads` (header strip), `#ads_04`/`#ads_05` `.floating_content` (fix
   with no pre-roll and no pop-up in the test browser. Backup: OK.ru. Nothing to do there.
 - Checked with the CSS applied on a watch page: 0 visible ad links, player visible.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.21)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.22)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

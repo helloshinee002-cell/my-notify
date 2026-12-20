@@ -206,7 +206,8 @@ async function fairySegments(vid) {
   const id = /anime\.tonytonychopper\.net\/v2\/([A-Za-z0-9]+)/.exec(v)?.[1];
   if (!id) throw new Error("ไม่พบไฟล์วิดีโอ");
   const master = "https://anime.tonytonychopper.net/file2/" + id + "/";
-  let list = await text(master), base = master;
+  // no file2 copy: the episode exists only in the encrypted abyss player (all of playback/x,y,z,e point there too)
+  let list = await text(master).catch(() => { throw new Error("ตอนนี้มีแต่ตัวเล่นที่เข้ารหัส ดาวน์โหลดไม่ได้"); }), base = master;
   if (list.includes("#EXT-X-STREAM-INF")) {
     const lines = list.split("\n");
     let best = null, bw = -1;
