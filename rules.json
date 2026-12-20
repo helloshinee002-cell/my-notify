@@ -356,19 +356,45 @@
     }
   },
   {
+    "id": 111,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "adsco.re"
+      ],
+      "initiatorDomains": [
+        "fairyanime.net"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "image",
+        "ping"
+      ]
+    }
+  },
+  {
     "id": 201,
     "priority": 1,
     "action": {
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||hubserieshds.com/bframe.php",
+      "urlFilter": "/bframe.php",
       "initiatorDomains": [
-        "hubserieshds.com"
+        "hubserieshds.com",
+        "hubserieshda.com"
       ],
       "resourceTypes": [
         "sub_frame",
         "xmlhttprequest"
+      ],
+      "requestDomains": [
+        "hubserieshds.com",
+        "hubserieshda.com"
       ]
     }
   },
@@ -379,12 +405,17 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||hubserieshds.com/banner/",
+      "urlFilter": "/banner/",
       "initiatorDomains": [
-        "hubserieshds.com"
+        "hubserieshds.com",
+        "hubserieshda.com"
       ],
       "resourceTypes": [
         "image"
+      ],
+      "requestDomains": [
+        "hubserieshds.com",
+        "hubserieshda.com"
       ]
     }
   },
@@ -397,7 +428,8 @@
     "condition": {
       "urlFilter": "||histats.com^",
       "initiatorDomains": [
-        "hubserieshds.com"
+        "hubserieshds.com",
+        "hubserieshda.com"
       ],
       "resourceTypes": [
         "script",
@@ -415,11 +447,46 @@
     "condition": {
       "urlFilter": "||googletagmanager.com^",
       "initiatorDomains": [
-        "hubserieshds.com"
+        "hubserieshds.com",
+        "hubserieshda.com"
       ],
       "resourceTypes": [
         "script",
         "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 205,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "dtscout.com",
+        "dtscdn.com",
+        "dtssrv.com",
+        "mrktmtrcs.net",
+        "crwdcntrl.net",
+        "tynt.com",
+        "33across.com",
+        "eyeota.net",
+        "onaudience.com",
+        "tapad.com",
+        "ads.linkedin.com",
+        "cloudflareinsights.com"
+      ],
+      "initiatorDomains": [
+        "hubserieshds.com",
+        "hubserieshda.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "image",
+        "xmlhttprequest",
+        "ping"
       ]
     }
   },
@@ -430,12 +497,17 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||www.037-hdd.com/ads/",
+      "urlFilter": "/ads/",
       "initiatorDomains": [
-        "037-hdd.com"
+        "037-hdd.com",
+        "037-hddmovies.com"
       ],
       "resourceTypes": [
         "xmlhttprequest"
+      ],
+      "requestDomains": [
+        "037-hdd.com",
+        "037-hddmovies.com"
       ]
     }
   },
@@ -448,7 +520,8 @@
     "condition": {
       "urlFilter": "||image.cdend.com^",
       "initiatorDomains": [
-        "037-hdd.com"
+        "037-hdd.com",
+        "037-hddmovies.com"
       ],
       "resourceTypes": [
         "image"
@@ -467,7 +540,8 @@
         "google-analytics.com"
       ],
       "initiatorDomains": [
-        "037-hdd.com"
+        "037-hdd.com",
+        "037-hddmovies.com"
       ],
       "resourceTypes": [
         "script",
@@ -543,11 +617,14 @@
     "condition": {
       "urlFilter": "/wp-content/uploads/*.gif",
       "requestDomains": [
-        "24-hdc.com"
+        "24-hdc.com",
+        "24-hdr.com"
       ],
       "initiatorDomains": [
         "www.24-hdc.com",
-        "24-hdc.com"
+        "24-hdc.com",
+        "www.24-hdr.com",
+        "24-hdr.com"
       ],
       "resourceTypes": [
         "image"
@@ -568,7 +645,9 @@
       ],
       "initiatorDomains": [
         "www.24-hdc.com",
-        "24-hdc.com"
+        "24-hdc.com",
+        "www.24-hdr.com",
+        "24-hdr.com"
       ],
       "resourceTypes": [
         "script",

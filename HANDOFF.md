@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.12**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.13**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -94,6 +94,16 @@ joined gojo's single content-script entry (`parse.js` must load once per page). 
 per-site ad/tracker blocker: `declarativeNetRequest` + per-site CSS, with JS only where noted.
 Covers `animegojoo.com`, `fairyanime.net`, `hubserieshds.com`, `037-hdd.com`, `24-hdc.com` and `igg-games.com`. After
 editing, **reload** the Gojo Notify card.
+
+**2026-12-20 domain check (v2.1.12):** three sites had hopped and their ads were back. `hubserieshds.com` → **`hubserieshda.com`**,
+`www.037-hdd.com` → **`www.037-hddmovies.com`**, `www.24-hdc.com` → **`www.24-hdr.com`** (old hosts 301 to the new). Each new host was added next to
+the old one in `host_permissions`, the `matches` and every rule's `initiatorDomains`/`requestDomains`. The host-anchored first-party filters (201, 202, 301)
+became a path + `requestDomains: [old, new]`, like the gojo rules. Same markup on all three: 037's new theme still uses `#ads-index`/`#ads-sidebar`/`#ads-single`…
+(now server-rendered, not `/ads/` xhr; `037hdd.css` covers them) and the `streamhls_ticket` → `playlist.streamhls1688.com` player; 24-hdr still has `.adt` +
+`link_to.php` GIFs, `#halim-player-wrapper`, `main.24playerhd.com` and the loader at `api.24-hdr.com`; hubserieshda still has `/banner/`, `#bt-ads*`, `#refresh` →
+`nanoplayer.zip`. New: rule **205** blocks hubseries' trackers (dtscout/dtscdn/dtssrv, mrktmtrcs, crwdcntrl, tynt/33across, eyeota, onaudience, tapad,
+LinkedIn ads, CF insights), rule **111** blocks `adsco.re` on fairyanime. animegojos.com and fairyanime.net had not moved.
+**Quick hop check:** `curl -s -L -o /dev/null -w "%{url_effective}" https://<old host>/` for each site.
 
 **Rule: every new site to de-ad goes INTO `gojo-notify/` — never a new folder.**
 Per site: add host to `host_permissions`, rules in its own id block (gojo 1–99,
@@ -320,7 +330,7 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
   "Popular Games". Checked on a saved game page with the CSS applied: 0 ad elements visible, 12 download links and 3 screenshots visible.
 - **Not tested live:** DNR can't load in the test browser, so rules 501–503 need the user's Edge.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.11)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.12)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 
