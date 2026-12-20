@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.19**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.20**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -198,14 +198,22 @@ video player iframe, not an ad. Hiding it blanks the player.
   played clean in the test browser. Rule 110 (marimo) now also blocks `adsco.re`, `mc.yandex.ru` and `histats.com`. Not checked: `abysscdn.com` opened on its own
   redirects to the abyss.to homepage, so its embedded page couldn't be inspected.
 
-- **Pop-under on play (v2.1.18, `fairyanime-nopopup.js`):** the user's next report (2026-12-20): the first click on play opened
-  `decafeligiblyhad.com/sklnk/…`, the second `rm358.com/afu.php?zoneid=…` (a pop-under ad network). The player at that point is the
-  `anime.tonytonychopper.net/v2/<id>` HLS page (720p badge, "Akiraz-HLS"), whose inline packed script is the likely loader. A click inside a
-  cross-origin frame never reaches the parent, so the fix runs in every frame: MAIN world, document_start, `all_frames` + `match_about_blank`, on
-  fairyanime.net, streaming.tonytonychopper.com and anime.tonytonychopper.net (new host permission). It pins `window.open` to a no-op
-  (non-writable, non-configurable) and `preventDefault`s untrusted clicks on `a[target]`. The player keeps its own click handlers.
-  **Not on abysscdn/playhydrax**: they show "AdBlock detected" when `window.open` fails. Checked in the test browser only that the stub holds
-  (open() → null, reassigning it fails, a scripted `_blank` click is prevented); the pop-under itself only fires in the user's Edge.
+- **Pop-under on click (`fairyanime-nopopup.js`, v2.1.18 → v2.1.19):** the user saw ad tabs on play (2026-12-20: `decafeligiblyhad.com/sklnk/…`,
+  `rm358.com/afu.php?zoneid=…`). Their screenshot showed "Resumed from 7:28 / Start over" and a 720p badge, so the player was probably the abysscdn one.
+  The watch page also has an inline pop-under loader (`popundersPerIP`, window key `b8edfe4fff456f15ddbc79b31befbdb9`, it pulls rules 105/106's hosts) that
+  adds a hidden `javascript:false` iframe and calls window.open from there. In the test browser a click on the page tried to open a pop-up although
+  `window.open` had been replaced after load, so it uses a saved or borrowed copy. v2.1.18 (window.open → null, untrusted `_blank` clicks) did not stop it.
+  v2.1.19 runs in MAIN world, document_start, `all_frames` + `match_about_blank`, on fairyanime.net, streaming/anime.tonytonychopper, player.marimo.me,
+  abysscdn.com and playhydrax.com:
+  - `window.open` is pinned to a function that returns a **fake open window** (`closed:false`). abysscdn shows "AdBlock detected" when it gets null, so
+    it must not be null.
+  - The `HTMLIFrameElement.prototype.contentWindow` getter does the same to every iframe window a script reaches.
+  - The loader's window key is predefined, so it quits.
+  - Any click (trusted or not) on a new-tab link to a host outside those sites is `preventDefault`ed.
+
+  The `v2` page's packed script was decoded statically: it only sets the HLS URL, so it is not the loader. Test pages on 127.0.0.1: without the guard,
+  a borrowed-open pop-up fires; with it, borrowed and saved `open` return the fake, a `_blank` link to example.com is prevented and one to fairyanime.net
+  is not. Not checked live: abysscdn returns 403 outside an embed, and DNR and real pop-ups only run in the user's Edge.
 
 **Gotcha:** the player and an ad script share the host `streaming.tonytonychopper.com`.
 Block by path (`/ads/`), never the whole host, or the video dies.
@@ -365,7 +373,7 @@ in `.container_ads` (header strip), `#ads_04`/`#ads_05` `.floating_content` (fix
   with no pre-roll and no pop-up in the test browser. Backup: OK.ru. Nothing to do there.
 - Checked with the CSS applied on a watch page: 0 visible ad links, player visible.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.18)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.19)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

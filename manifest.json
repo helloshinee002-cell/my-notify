@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gojo Notify",
-  "version": "2.1.18",
+  "version": "2.1.19",
   "description": "แจ้งเตือนตอนใหม่ของอนิเมะที่ติดตามบน animegojos.com, คะแนน MyAnimeList, ลิงก์ลิขสิทธิ์ Bilibili และปิดโฆษณาบน animegojo, fairyanime, hubserieshds, 037-hdd, 24-hdc, igg-games และ gg-animes",
   "permissions": [
     "alarms",
@@ -78,7 +78,10 @@
       "matches": [
         "https://fairyanime.net/*",
         "https://streaming.tonytonychopper.com/*",
-        "https://anime.tonytonychopper.net/*"
+        "https://anime.tonytonychopper.net/*",
+        "https://player.marimo.me/*",
+        "https://abysscdn.com/*",
+        "https://playhydrax.com/*"
       ],
       "js": [
         "fairyanime-nopopup.js"
