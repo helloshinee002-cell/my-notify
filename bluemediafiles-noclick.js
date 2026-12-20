@@ -8,3 +8,15 @@
     window.addEventListener(t, stop, true);
   window.open = () => null;
 })();
+
+// Skip the 5 s countdown: the page's own inline script defines the globals timeStart and
+// generateDownloadUrl(); backdating timeStart passes its 3 s check, and the URL it builds goes
+// straight to the file host. If the page changes and this throws, the normal countdown still runs.
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    timeStart = 0;
+    generateDownloadUrl();
+    const href = document.getElementById("btn-download").href;
+    if (href.includes("/get-url.php")) location.replace(href);
+  } catch {}
+});

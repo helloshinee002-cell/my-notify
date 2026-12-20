@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.15**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.16**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -331,8 +331,7 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
 - **Download links → `bluemediafiles.com/url-generator.php?url=…` (v2.1.13):** a 5-second countdown page, then it sets
   `location.href` to `/get-url.php?url=<key>`, which 302s to the real host (MEGA etc.). The `<key>` is not the `url=` param: it is unscrambled
   from a string in the page's obfuscated inline script, and if the redirect fires under 3 s after load the page shows its "ADBLOCK DETECTED" modal
-  (`#idModal`) instead. **We keep the 5 s** (the user's report on 2026-12-20 was about this page): skipping it would mean decoding that
-  key against the site's own time check. Only its ads are removed. **Rule 504** blocks every third-party script/frame/image/xhr/ping the page
+  (`#idModal`) instead. **The countdown is skipped since v2.1.15** (the user asked): `bluemediafiles-noclick.js` waits for DOMContentLoaded, sets the page's own global `timeStart = 0`, calls its `generateDownloadUrl()` and `location.replace`s the `#btn-download` href. The server does not check the time (live test: MEGA reached ~1.9 s after load, no modal). If the page changes, the try/catch leaves the normal countdown running. **Rule 504** blocks every third-party script/frame/image/xhr/ping the page
   starts (`a-ads.com` plus rotating hosts such as `eartismadeofl.org`, `ukankingwithea.com`, `onsukultinpoint.org`), except Cloudflare's
   `challenges.cloudflare.com`. **Rule 505** blocks its first-party `/ads/` banners (`createBanner('/ads/gamingadult/…')`). `bluemediafiles.css` hides
   every iframe but Cloudflare's (the page has none of its own). `img/FNF.jpg` is the page's header, not an ad.
@@ -340,7 +339,7 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
   "ADBLOCK DETECTED" after 5 s, remove rule 504 first.**
 - **Not tested live:** DNR can't load in the test browser, so rules 501–505 need the user's Edge.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.14)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.15)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 
