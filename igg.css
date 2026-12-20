@@ -1,0 +1,13 @@
+/* igg-games.com: the banner slots left after rules 501-503 block the ad scripts. */
+/* sidebar ad widgets (Advanced Ads plugin) */
+.widget_advads_ad_widget,
+/* adult-game GIF banners */
+.atls2,
+/* banner rows above and below each post: first-party redirect links to ad offers */
+span:has(> a[href*="/ubfdrnfd"]),
+a[href*="/ubfdrnfd"],
+a[href*="/gameadult/"],
+/* "Friend Sites" sidebar: promo banners for other sites */
+.widget_text:has(a[href*="guardopinion.com"]) {
+  display: none !important;
+}

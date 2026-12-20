@@ -66,7 +66,7 @@ assert.strictEqual(epNum("1-95"), 95); assert.strictEqual(epNum("4"), 4); assert
 
 // bump the first card's episode by one and follow it plus the second (unchanged) one
 const [a, b] = cards;
-const bumped = html.replace(`EP ${a.ep}<`, `EP ${a.ep.replace(/\d+$/, (n) => +n + 1)}<`);
+const bumped = html.replace(`EP ${a.ep}<`, `EP ${a.ep.replace(/\d+(?=\D*$)/, (n) => +n + 1)}<`);
 let store = { follows: { [a.id]: { title: a.title, lastEp: a.ep }, [b.id]: { title: b.title, lastEp: b.ep } } };
 const notes = [];
 const chrome = {

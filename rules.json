@@ -577,5 +577,51 @@
         "ping"
       ]
     }
+  },
+  {
+    "id": 501,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "igg-games.com"
+      ],
+      "excludedRequestDomains": [
+        "igg-games.com",
+        "fastcomments.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 502,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||igg-games.com/maven/",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 503,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||igg-games.com/sw.js",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   }
 ]

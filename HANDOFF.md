@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.10**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.11**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -88,11 +88,11 @@ Paths like `gojo-notify/…` below mean this repo's root. Mentions of the
 
 **2026-10-24: `disable-ads-by-web/` was merged into `gojo-notify/`** (v2.0), and the old folder
 was deleted. Every file below (`rules.json`, `hide.css`, `fairyanime*`, `abysscdn.css`,
-`hubseries.css`, `nanoplayer-noads.js`, `037hdd.css`, `player-bar.js`, `theater.css`, `streamhls-*`, `download*`, `ts.js`, `mux.min.js`, `24hdc.css`, `24playerhd.css`) now lives in `gojo-notify/`.
+`hubseries.css`, `nanoplayer-noads.js`, `037hdd.css`, `player-bar.js`, `theater.css`, `streamhls-*`, `download*`, `ts.js`, `mux.min.js`, `24hdc.css`, `24playerhd.css`, `igg.css`) now lives in `gojo-notify/`.
 The DNR rules and content-script entries are unchanged. The only difference is that `hide.css`
 joined gojo's single content-script entry (`parse.js` must load once per page). It's still a
 per-site ad/tracker blocker: `declarativeNetRequest` + per-site CSS, with JS only where noted.
-Covers `animegojoo.com`, `fairyanime.net`, `hubserieshds.com`, `037-hdd.com` and `24-hdc.com`. After
+Covers `animegojoo.com`, `fairyanime.net`, `hubserieshds.com`, `037-hdd.com`, `24-hdc.com` and `igg-games.com`. After
 editing, **reload** the Gojo Notify card.
 
 **Rule: every new site to de-ad goes INTO `gojo-notify/` — never a new folder.**
@@ -302,7 +302,25 @@ so **expect another domain hop**: add the new host to `host_permissions`, the `m
   loaded. Don't try to get past that check (spoofed headers were refused by the harness). The user checks it in Edge.
   Same host, so the same CSS and seek script apply if it has the same markup.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.9)
+### igg-games.com (ids 501–599, `igg.css`)
+
+Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plugin. Mapped from the saved homepage and a game page.
+
+- **Ad scripts:** a popunder/redirect network (`//ji.queachycorer.com/…`, `data-cfasync="false"`; one page load in the test browser jumped to a
+  "Captcha Validation" push-permission scam on `start.portablica.com`), a second network on game pages (`dv5vwlgir0hsc.cloudfront.net/?lwvvd=…`),
+  and GTM/GA. Those hostnames rotate, so **rule 501 blocks every third-party `script`/`sub_frame` started by igg-games.com** except
+  `fastcomments.com` (comment counts). The pages had no iframes or YouTube embeds when checked; if one is added, exclude its host in 501.
+- **First-party loaders** (injected by inline `load` + `setTimeout` scripts): `/maven/av.js` (1 MB: FingerprintJS, adblock detection and an
+  "unlockr" content-locker widget, `web.unlockr.app`) → rule 502; `/sw.js` (obfuscated, Popup Maker `pum-overlay`; not a service worker despite
+  the name) → rule 503.
+- **Banners, hidden by `igg.css`:** `.widget_advads_ad_widget` (sidebar), `.atls2` (adult-game GIFs linking `/gameadult/…`), the banner rows
+  above/below each post (`span:has(> a[href*="/ubfdrnfd"])`; `/ubfdrnfd?uuffeca=…` 302s to offers), and the "Friend Sites" widget (promo banners,
+  matched by its guardopinion.com link).
+- **Never hide:** the download links (`bluemediafiles.com/url-generator.php`, `pcgamestorrents.com`, `mixdrop`), `.igg-image-content` screenshots,
+  "Popular Games". Checked on a saved game page with the CSS applied: 0 ad elements visible, 12 download links and 3 screenshots visible.
+- **Not tested live:** DNR can't load in the test browser, so rules 501–503 need the user's Edge.
+
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.10)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 
