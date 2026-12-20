@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.14**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.15**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -336,11 +336,11 @@ Added 2026-12-20 (v2.1.10). WordPress (YOOtheme/UIkit) with the Advanced Ads plu
   starts (`a-ads.com` plus rotating hosts such as `eartismadeofl.org`, `ukankingwithea.com`, `onsukultinpoint.org`), except Cloudflare's
   `challenges.cloudflare.com`. **Rule 505** blocks its first-party `/ads/` banners (`createBanner('/ads/gamingadult/…')`). `bluemediafiles.css` hides
   every iframe but Cloudflare's (the page has none of its own). `img/FNF.jpg` is the page's header, not an ad.
-  A ~1 MB inline script on that page also carries ad-blocker filter lists (adblock detection). **If the page ever stops redirecting or shows
+  A ~1 MB inline script on that page also carries ad-blocker filter lists (adblock detection). That inline script is also a **pop-under**: the first click/mousedown anywhere opened an ad tab (user report 2026-12-20). DNR cannot block inline code, so `bluemediafiles-noclick.js` (v2.1.14, MAIN world, document_start) adds capture-phase listeners on `window` that `stopImmediatePropagation()` every click/mouse/pointer/touch event and stubs `window.open`; the page needs no click handlers (the countdown redirects by itself; Turnstile is its own iframe). Tested on a local copy of the page: without it a click called `window.open(<ad url>)`, with it nothing, and the countdown still redirected to `/get-url.php`. **If the page ever stops redirecting or shows
   "ADBLOCK DETECTED" after 5 s, remove rule 504 first.**
 - **Not tested live:** DNR can't load in the test browser, so rules 501–505 need the user's Edge.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.13)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.14)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

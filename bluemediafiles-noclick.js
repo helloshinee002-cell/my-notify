@@ -1,0 +1,10 @@
+// bluemediafiles.com (igg's download countdown): a 1 MB inline ad script opens a pop-under tab on the
+// first click/mousedown. It's inline, so DNR can't block it. The page needs no click handlers of its
+// own (the countdown redirects by itself; Cloudflare's check is in its own iframe), so page handlers
+// never see clicks and window.open does nothing. Links still follow by default.
+(() => {
+  const stop = (e) => e.stopImmediatePropagation();
+  for (const t of ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchend", "auxclick", "contextmenu"])
+    window.addEventListener(t, stop, true);
+  window.open = () => null;
+})();

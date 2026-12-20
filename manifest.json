@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gojo Notify",
-  "version": "2.1.13",
+  "version": "2.1.14",
   "description": "แจ้งเตือนตอนใหม่ของอนิเมะที่ติดตามบน animegojos.com, คะแนน MyAnimeList, ลิงก์ลิขสิทธิ์ Bilibili และปิดโฆษณาบน animegojo, fairyanime, hubserieshds, 037-hdd, 24-hdc และ igg-games",
   "permissions": [
     "alarms",
@@ -194,6 +194,16 @@
         "bluemediafiles.css"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://bluemediafiles.com/*"
+      ],
+      "js": [
+        "bluemediafiles-noclick.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "declarative_net_request": {
