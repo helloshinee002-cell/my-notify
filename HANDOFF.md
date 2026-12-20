@@ -28,7 +28,7 @@ points at the clone). It does two jobs:
 1. **Bump `version` in `manifest.json` and push to `main`** for any change to the extension itself
    (docs-only commits like this file skip the bump, so users get no empty update). Other PCs only see an update when
    GitHub's version is higher. Use dotted numbers, e.g. 2.1.6, compared numerically by `newer()`
-   in `bg.js`. The next real change is **2.1.20**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
+   in `bg.js`. The next real change is **2.1.21**; 2.0.1, 2.1.1, 2.1.3 and 2.1.5 were update-flow
    tests that only changed the version.
 2. Commit as the account's noreply address, never a personal email:
    `git config user.name helloshinee002-cell` and
@@ -215,6 +215,14 @@ video player iframe, not an ad. Hiding it blanks the player.
   a borrowed-open pop-up fires; with it, borrowed and saved `open` return the fake, a `_blank` link to example.com is prevented and one to fairyanime.net
   is not. Not checked live: abysscdn returns 403 outside an embed, and DNR and real pop-ups only run in the user's Edge.
 
+- **Download as .mp4 (v2.1.20):** the same ⬇ button as 037 (`download.js`, new entry on `anime.tonytonychopper.net`, all_frames) in the
+  `v2/<id>` HLS player. `download.js` also accepts that player's playlist `anime.tonytonychopper.net/file2/<id>/` (master, one 720p variant at
+  `/quality2/<id>/720/`). Its segments are plain MPEG-TS named `.webp` on `fa-new<NN>-a.top` (2–3 s each, ~1500 per episode; no key, no PNG header,
+  CORS `*`). They go through the same `download.html` path, and `bg.js` strips " - FairyAnime …" from the title. Oracle: 3 real segments → `ts.js` + mux.js
+  → ffprobe h264 1280x720 + aac, 6.85 s (= 2.83 + 2 + 2). Only works when the episode plays on the HLS player (not the marimo/abysscdn fallback,
+  which is encrypted, see the hydrax note). The button shows once the episode has started. The phone build drops `download.js`, and `pack.ps1` now
+  skips an entry left with no js or css.
+
 **Gotcha:** the player and an ad script share the host `streaming.tonytonychopper.com`.
 Block by path (`/ads/`), never the whole host, or the video dies.
 
@@ -373,7 +381,7 @@ in `.container_ads` (header strip), `#ads_04`/`#ads_05` `.floating_content` (fix
   with no pre-roll and no pop-up in the test browser. Backup: OK.ru. Nothing to do there.
 - Checked with the CSS applied on a watch page: 0 visible ad links, player visible.
 
-## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.19)
+## `gojo-notify/` — "Gojo Notify" (MV3 v2.1.20)
 
 Also holds the ad blocker (see "Ad blocking" above). Repo, update flow: the GitHub bullet below.
 

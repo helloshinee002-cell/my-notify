@@ -1,4 +1,5 @@
-// "⬇" button in the jwplayer control bar on streamhls (037-hdd). It reads the movie's HLS playlist
+// "⬇" button in the jwplayer control bar on streamhls (037-hdd) and fairyanime's anime.tonytonychopper.net player.
+// It reads the movie's HLS playlist
 // and hands the segment list to download.html, which saves it as .mp4.
 // Isolated world: the page's jwplayer is out of reach, but the playlist URL (same origin, with its
 // hls_token) is in the resource timing list once the movie has started.
@@ -11,7 +12,7 @@
 
   async function start(b) {
     const master = performance.getEntriesByType("resource").map((e) => e.name)
-      .filter((u) => /\/sources\/.+\/master\.m3u8\?/.test(u)).pop();
+      .filter((u) => /\/sources\/.+\/master\.m3u8\?|anime\.tonytonychopper\.net\/file2\//.test(u)).pop();
     if (!master) return say(b, "กดเล่นก่อน");
     b.textContent = "…";
     let list = await (await fetch(master)).text();

@@ -198,10 +198,10 @@ chrome.alarms.onAlarm.addListener((a) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  // 037 player's ⬇ button: hand the segment list to download.html (it can be ~300 KB, too big for a URL)
+  // 037 / fairyanime player's ⬇ button: hand the segment list to download.html (it can be ~300 KB, too big for a URL)
   if (msg?.download) {
     const job = "dl:" + Date.now();
-    const title = (sender.tab?.title || "video").replace(/\s*-\s*037HDDMovie\s*$/i, "");
+    const title = (sender.tab?.title || "video").replace(/\s*-\s*(037HDDMovie|FairyAnime\b.*)\s*$/i, "");
     chrome.storage.session.set({ [job]: { title, segments: msg.download.segments } })
       .then(() => chrome.tabs.create({ url: "download.html?job=" + encodeURIComponent(job) }))
       .then(() => reply({ ok: true }), (e) => reply({ ok: false, err: String(e) }));
